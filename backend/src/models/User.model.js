@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-// import mongoose from "mongoose"
+// import mongoose from "mongoose" -> type module
 
 const userSchema = new mongoose.Schema(
   {

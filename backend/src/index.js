@@ -1,5 +1,5 @@
 const express = require("express");
-import { clerkMiddleware } from "@clerk/express";
+const {clerkMiddleware} = require('@clerk/express')
 const cors = require("cors");
 const dotenv = require("dotenv");
 const { connectDb } = require("./lib/_db.js");

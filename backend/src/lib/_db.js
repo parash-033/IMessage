@@ -18,4 +18,4 @@ exports.connectDb = async () => {
   }
 };
 
-exports.connectDb;
+// exports.connectDb;
