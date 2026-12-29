@@ -7,9 +7,7 @@ const { connectDb } = require("./lib/_db.js");
 const { job } = require("./lib/cron.js");
 const fs = require("fs");
 const path = require("path");
-const clerkWebhook = require("./webhooks/clerk.webhook.js");
 
-// Import Clerk webhook router
 const clerkWebhook = require("./webhooks/clerk.webhook.js");
 
 dotenv.config();
@@ -17,7 +15,7 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Webhook route MUST come before express.json()
+// Clerk webhook
 app.use(
   "/api/webhooks/clerk",
   express.raw({ type: "application/json" }),
@@ -38,6 +36,14 @@ app.use(
 
 app.use(clerkMiddleware());
 
+// Root route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "iMessage API is running!",
+  });
+});
+
 // Health route
 app.get("/health", (req, res) => {
   res.status(200).json({ ok: true });
@@ -51,15 +57,31 @@ app.get("/chat", (req, res) => {
 // Static files
 if (fs.existsSync(publicDir)) {
   app.use(express.static(publicDir));
+
+  app.get("/{*any}", (req, res, next) => {
+    res.sendFile(
+      path.join(publicDir, "index.html"),
+      (err) => next(err)
+    );
+  });
 }
 
 // Start server
-app.listen(PORT, async () => {
-  await connectDb();
+async function startServer() {
+  try {
+    await connectDb();
 
-  console.log(`Server is running on http://localhost:${PORT}`);
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Server running on port ${PORT}`);
 
-  if (process.env.NODE_ENV === "production") {
-    job.start();
+      if (process.env.NODE_ENV === "production") {
+        job.start();
+      }
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
   }
-});
+}
+
+startServer();
