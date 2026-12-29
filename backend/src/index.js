@@ -1,54 +1,64 @@
+
 const express = require("express");
 const { clerkMiddleware } = require("@clerk/express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const { connectDb } = require("./lib/_db.js");
 const { job } = require("./lib/cron.js");
-
 const fs = require("fs");
 const path = require("path");
-const { type } = require("os");
+
+// Import Clerk webhook router
+const clerkWebhook = require("./webhooks/clerk.webhook.js");
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 
+// Webhook route MUST come before express.json()
 app.use(
   "/api/webhooks/clerk",
   express.raw({ type: "application/json" }),
-  clerkWebhook(),
+  clerkWebhook
 );
 
 const publicDir = path.join(process.cwd(), "public");
 
+// Middleware
 app.use(express.json());
-app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
+
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true,
+  })
+);
+
 app.use(clerkMiddleware());
 
+// Health route
 app.get("/health", (req, res) => {
-  console.log(req);
-  // res.send("hello! how are you...")
-  res.status(200).json({ ok: "true" });
+  res.status(200).json({ ok: true });
 });
 
+// Chat route
 app.get("/chat", (req, res) => {
-  console.log(req);
-  // res.send("hello! how are you...")
   res.status(200).send("In chat apps...");
 });
 
+// Static files
 if (fs.existsSync(publicDir)) {
   app.use(express.static(publicDir));
-
-  app.get("/{*any}", (req, res, next) => {
-    res.sendFile(path.join(publicDir, "index.html"), (err) => next(err));
-  });
 }
 
-app.listen(PORT, () => {
-  connectDb();
-  console.log(`server is running on http://localhost:${PORT}`);
+// Start server
+app.listen(PORT, async () => {
+  await connectDb();
 
-  if (process.env.NODE_ENV === "production") job.start();
+  console.log(`Server is running on http://localhost:${PORT}`);
+
+  if (process.env.NODE_ENV === "production") {
+    job.start();
+  }
 });
