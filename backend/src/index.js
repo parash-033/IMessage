@@ -19,11 +19,11 @@ app.use(express.json());
 app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
 app.use(clerkMiddleware());
 
-app.get("/json", (req, res) => {
-  console.log(req);
-  // res.send("hello! how are you...")
-  res.status(200).json({ ok: true });
-});
+// app.get("/json", (req, res) => {
+//   console.log(req);
+//   // res.send("hello! how are you...")
+//   res.status(200).json({ ok: true });
+// });
 
 app.get("/chat", (req, res) => {
   console.log(req);
