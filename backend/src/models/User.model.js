@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema(
     },
     email: {
       type: String,
-      require: true,
+      required: true,
       unique: true,
     },
     fullName: {
@@ -27,8 +27,7 @@ const userSchema = new mongoose.Schema(
 // time take record of createdAt updatedAp
 
 const User = mongoose.model("User", userSchema);
-
-exports.User;
+module.exports = User;
 // export default User
 
 

@@ -12,6 +12,7 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const publicDir = path.join(process.cwd(), "public");
 
 // Webhook route MUST come before express.json()
 app.use(
@@ -20,7 +21,6 @@ app.use(
   clerkWebhook,
 );
 
-const publicDir = path.join(process.cwd(), "public");
 app.use(express.json());
 
 // Middleware
