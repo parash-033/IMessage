@@ -1,4 +1,3 @@
-
 const express = require("express");
 const { clerkMiddleware } = require("@clerk/express");
 const cors = require("cors");
@@ -13,16 +12,16 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-app.use(express.json());
 
 // Webhook route MUST come before express.json()
 app.use(
   "/api/webhooks/clerk",
   express.raw({ type: "application/json" }),
-  clerkWebhook
+  clerkWebhook,
 );
 
 const publicDir = path.join(process.cwd(), "public");
+app.use(express.json());
 
 // Middleware
 
@@ -30,7 +29,7 @@ app.use(
   cors({
     origin: process.env.FRONTEND_URL,
     credentials: true,
-  })
+  }),
 );
 
 app.use(clerkMiddleware());
