@@ -3,7 +3,7 @@ const {clerkMiddleware} = require('@clerk/express')
 const cors = require("cors");
 const dotenv = require("dotenv");
 const { connectDb } = require("./lib/_db.js");
-const job = require('./lib/cron.js')
+const {job} = require('./lib/cron.js')
 
 const fs = require("fs");
 const path = require("path");
@@ -21,12 +21,6 @@ app.use(clerkMiddleware());
 
 
 
-app.get("/chat", (req, res) => {
-  console.log(req);
-  // res.send("hello! how are you...")
-  res.status(200).send("In chat apps...");
-});
-
 if (fs.existsSync(publicDir)) {
   app.use(express.static(publicDir));
 
@@ -34,6 +28,14 @@ if (fs.existsSync(publicDir)) {
     res.sendFile(path.join(publicDir, "index.html"), (err) => next(err));
   });
 }
+
+
+app.get("/chat", (req, res) => {
+  console.log(req);
+  // res.send("hello! how are you...")
+  res.status(200).send("In chat apps...");
+});
+
 
 app.listen(PORT, () => {
   connectDb();
