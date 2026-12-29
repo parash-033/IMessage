@@ -1,4 +1,6 @@
 .env 
+concept.txt
+.dockerignore
 
 # Logs
 logs
