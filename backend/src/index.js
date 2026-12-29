@@ -24,6 +24,12 @@ app.get("/", (req, res) => {
   res.status(200).json({ ok: true });
 });
 
+app.get("/chat", (req, res) => {
+  console.log(req);
+  // res.send("hello! how are you...")
+  res.status(200).send("In chat apps...");
+});
+
 if (fs.existsSync(publicDir)) {
   app.use(express.static(publicDir));
 
