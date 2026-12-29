@@ -1,3 +1,4 @@
+
 const express = require("express");
 const { clerkMiddleware } = require("@clerk/express");
 const cors = require("cors");
@@ -6,30 +7,34 @@ const { connectDb } = require("./lib/_db.js");
 const { job } = require("./lib/cron.js");
 const fs = require("fs");
 const path = require("path");
+const authRouter = require("./routes/auth.router.js")
+// Import Clerk webhook router
 const clerkWebhook = require("./webhooks/clerk.webhook.js");
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const publicDir = path.join(process.cwd(), "public");
+
+
 
 // Webhook route MUST come before express.json()
 app.use(
   "/api/webhooks/clerk",
   express.raw({ type: "application/json" }),
-  clerkWebhook,
+  clerkWebhook
 );
 
-app.use(express.json());
+const publicDir = path.join(process.cwd(), "public");
 
 // Middleware
+app.use(express.json());
 
 app.use(
   cors({
     origin: process.env.FRONTEND_URL,
     credentials: true,
-  }),
+  })
 );
 
 app.use(clerkMiddleware());
@@ -38,6 +43,9 @@ app.use(clerkMiddleware());
 app.get("/health", (req, res) => {
   res.status(200).json({ ok: true });
 });
+
+app.use("/api/auth", authRouter)
+
 
 // Chat route
 app.get("/chat", (req, res) => {
