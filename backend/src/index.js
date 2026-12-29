@@ -7,6 +7,7 @@ const { connectDb } = require("./lib/_db.js");
 const { job } = require("./lib/cron.js");
 const fs = require("fs");
 const path = require("path");
+const clerkWebhook = require("./webhooks/clerk.webhook.js");
 
 // Import Clerk webhook router
 const clerkWebhook = require("./webhooks/clerk.webhook.js");
