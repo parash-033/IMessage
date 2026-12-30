@@ -1,21 +1,36 @@
 import React from "react";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/react";
+import {
+  Show,
+  SignInButton,
+  SignUpButton,
+  useAuth,
+  UserButton,
+} from "@clerk/react";
+import { ThemeProvider } from "./context/themeContext";
+import { WallpaperProvider } from "./context/WallpaperContext";
+import { Navigate, Route, Routes } from "react-router-dom";
+import ChatPage from "./pages/ChatPage";
+import AuthPage from "./pages/AuthPage";
 
 const App = () => {
-  return (
-    <div>
-      <h1>Hello from forntend!</h1>
+  const { isSignedIn, isLoaded } = useAuth();
 
-      <header>
-        <Show when="signed-out">
-          <SignInButton mode="model"/>
-          <SignUpButton mode="model"/>
-        </Show>
-        <Show when="signed-in">
-          <UserButton />
-        </Show>
-      </header>
-    </div>
+  return (
+    <ThemeProvider>
+      <WallpaperProvider>
+        <Routes>
+          <Route
+            path="/"
+            element={isSignedIn ? <ChatPage /> : <Navigate to={"/auth"} />}
+            replace
+          />
+          <Route
+            path="/auth"
+            element={!isSignedIn ? <AuthPage /> : <Navigate to={"/"} replace />}
+          />
+        </Routes>
+      </WallpaperProvider>
+    </ThemeProvider>
   );
 };
 
