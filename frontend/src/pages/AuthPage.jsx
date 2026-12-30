@@ -1,30 +1,22 @@
-import React from "react";
-import {
-  Show,
-  SignInButton,
-  SignUpButton,
-  useAuth,
-  UserButton,
-} from "@clerk/react";
+import { AuthActionPanel } from "../component/auth/AuthActionPanel";
+import AuthHeader from "../component/auth/AuthHeader";
+import { AuthHeroPanel } from "../component/auth/AuthHeroPanel";
+import { useWallpaper } from "../context/wallpaper";
 
-const AuthPage = () => {
+function AuthPage() {
+  const { frameStyle } = useWallpaper();
+
   return (
-    <div>
-      <div>
-      <h1 className="text-2xl bg-blue-400 text-red-400">Hello from forntend!</h1>
+    <div className="box-border flex min-h-dvh flex-col p-3 sm:p-5 md:p-8" style={frameStyle}>
+      <div className="mx-auto flex w-full max-w-368 flex-1 flex-col overflow-hidden rounded-3xl border border-border bg-background text-foreground">
+        <AuthHeader />
 
-      <header>
-        <Show when="signed-out">
-          <SignInButton mode="modal"/>
-          <SignUpButton mode="modal"/>
-        </Show>
-        <Show when="signed-in">
-          <UserButton />
-        </Show>
-      </header>
+        <main className="relative flex flex-1 flex-col overflow-hidden md:flex-row">
+          <AuthHeroPanel />
+          <AuthActionPanel />
+        </main>
+      </div>
     </div>
-    </div>
-  )
+  );
 }
-
-export default AuthPage
+export default AuthPage;
