@@ -7,6 +7,7 @@ const { job } = require("./lib/cron.js");
 const fs = require("fs");
 const path = require("path");
 const authRouter = require("./routes/auth.router.js");
+const messageRouter = require("./routes/message.router.js");
 // Import Clerk webhook router
 const clerkWebhook = require("./webhooks/clerk.webhook.js");
 
@@ -42,7 +43,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);
-app.use("/api/message", authRouter);
+app.use("/api/message", messageRouter);
 
 // Chat route
 app.get("/chat", (req, res) => {
