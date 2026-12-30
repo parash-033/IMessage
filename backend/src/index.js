@@ -10,10 +10,10 @@ const authRouter = require("./routes/auth.router.js");
 const messageRouter = require("./routes/message.router.js");
 // Import Clerk webhook router
 const clerkWebhook = require("./webhooks/clerk.webhook.js");
+const { server, app } = require("./lib/socket.js");
 
 dotenv.config();
 
-const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Webhook route MUST come before express.json()
@@ -56,7 +56,7 @@ if (fs.existsSync(publicDir)) {
 }
 
 // Start server
-app.listen(PORT, async () => {
+server.listen(PORT, async () => {
   await connectDb();
 
   console.log(`Server is running on http://localhost:${PORT}`);

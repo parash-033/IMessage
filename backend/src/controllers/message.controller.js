@@ -1,3 +1,5 @@
+const { getReceiverSocketId } = require("../lib/socket");
+
 async function getUsersForSidebar(req, res) {
   try {
     const loggedInUserId = req.user._id;
@@ -116,6 +118,8 @@ async function sendMessage(req, res) {
     });
 
     await newMessage.save();
+
+
 
     const receiverSocketId = getReceiverSocketId(receiverId);
     // only send the message in realtime if user is online
